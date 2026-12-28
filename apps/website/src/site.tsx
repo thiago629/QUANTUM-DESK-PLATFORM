@@ -8,8 +8,8 @@ import { ChartDemo, ExerciseDemo, ReplayDemo, SizeDemo, StagesDemo, TutorDemo } 
 import { LEGAL, LEGAL_DATE } from './legal'
 
 const env = import.meta.env as Record<string, string | undefined>
-export const APP = (env.VITE_PLATFORM_URL || (import.meta.env.DEV ? 'http://localhost:5173' : 'https://quantum-desk-platform.vercel.app')).replace(/\/$/, '')
-export const SITE = (env.VITE_WEBSITE_URL || 'https://quantum-desk-website.vercel.app').replace(/\/$/, '')
+export const APP = (env.VITE_PLATFORM_URL || (import.meta.env.DEV ? 'http://localhost:5173' : 'https://quantum-desk-platform-thiago629.vercel.app')).replace(/\/$/, '')
+export const SITE = (env.VITE_WEBSITE_URL || 'https://quantum-desk-website-thiago629.vercel.app').replace(/\/$/, '')
 const LESSONS = lessonsOf(CURRICULUM).length, NTOOLS = Object.keys(TOOLS).length
 const NAV = [['/academia', 'Academia'], ['/charts', 'Gráficos'], ['/inteligencia', 'Intelligence'], ['/simulador', 'Simulador'], ['/planes', 'Planes'], ['/faq', 'Preguntas']] as const
 const W = 'mx-auto w-full max-w-6xl px-5 sm:px-8'
