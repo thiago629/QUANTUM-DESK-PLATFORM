@@ -20,6 +20,8 @@ Dos proyectos conectados a este repositorio. Opciones de compilación: las del r
 | Plataforma | `apps/platform` | Other |
 | Web oficial | `apps/website` | Other |
 
+Publicado en https://quantum-desk-platform.vercel.app y https://quantum-desk-website.vercel.app. Las direcciones que terminan en `-thiago629.vercel.app` y las vistas previas piden iniciar sesión en Vercel. Cada subida a `main` publica en producción.
+
 Variables de la **plataforma**: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (secreta), `ANTHROPIC_API_KEY` (secreta), `VITE_WEBSITE_URL`.
 Variables de la **web**: `VITE_PLATFORM_URL`, `VITE_WEBSITE_URL`, `VITE_LEGAL_OWNER`, `VITE_CONTACT_EMAIL`.
 

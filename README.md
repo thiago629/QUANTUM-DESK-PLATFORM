@@ -6,6 +6,8 @@ Trading Intelligence & Learning Platform. *Learn. Analyze. Simulate. Evolve.*
 
 Academia con ejercicios que se dibujan sobre el gráfico, laboratorio de análisis, tutor y simulador con dinero virtual. Se instala como aplicación y funciona sin conexión.
 
+[Abrir la aplicación](https://quantum-desk-platform.vercel.app) · [Web oficial](https://quantum-desk-website.vercel.app)
+
 > Quantum Desk es una herramienta educativa y de simulación. No ofrece asesoramiento financiero ni garantiza resultados.
 
 ## Empezar
