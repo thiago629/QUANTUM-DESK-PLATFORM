@@ -1,0 +1,4 @@
+@import 'tailwindcss';
+@import '@qd/ui/theme.css';
+@source '../../../packages/ui/src';
+@layer base { body { font-size: 16px } html { scroll-behavior: smooth } }

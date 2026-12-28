@@ -1,0 +1,1 @@
+{ "name": "@qd/content", "version": "1.0.0", "private": true, "type": "module", "exports": { ".": "./src/index.ts" }, "dependencies": { "@qd/shared": "*", "@qd/engines": "*" } }

@@ -1,0 +1,20 @@
+name: Disponibilidad
+# Requiere las variables de repositorio PLATFORM_URL y WEBSITE_URL. Un fallo envía el aviso habitual de GitHub.
+on:
+  schedule: [{ cron: '*/30 * * * *' }]
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  comprobar:
+    if: vars.PLATFORM_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env: { PLATFORM_URL: '${{ vars.PLATFORM_URL }}', WEBSITE_URL: '${{ vars.WEBSITE_URL }}' }
+    steps:
+      - name: Aplicación y API
+        run: |
+          curl -fsS --retry 3 --max-time 20 "$PLATFORM_URL/" -o /dev/null
+          curl -fsS --retry 3 --max-time 20 "$PLATFORM_URL/api/health"
+      - name: Web oficial
+        if: vars.WEBSITE_URL != ''
+        run: curl -fsS --retry 3 --max-time 20 "$WEBSITE_URL/" -o /dev/null

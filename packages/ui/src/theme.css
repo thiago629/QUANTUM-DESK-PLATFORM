@@ -1,0 +1,47 @@
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+@theme {
+  --font-sans: 'Geist Variable', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --color-ink: #07090d;
+  --color-base: #0a0d13;
+  --color-panel: #0f131b;
+  --color-raised: #161c27;
+  --color-line: #1e2633;
+  --color-edge: #2e394b;
+  --color-fg: #e8ecf2;
+  --color-soft: #a9b3c3;
+  --color-mute: #7f8ba0;
+  --color-blue: #2f7bff;
+  --color-bluelift: #6fa5ff;
+  --color-cyan: #00e5ff;
+  --color-up: #1fc98b;
+  --color-down: #f0525f;
+  --color-warn: #f5a524;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --shadow-pop: 0 16px 48px -12px rgb(0 0 0 / 0.7);
+  --animate-in: rise 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pop: pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(6px) } }
+@keyframes pop { from { opacity: 0; transform: scale(0.9) } }
+
+@layer base {
+  * { border-color: var(--color-line) }
+  html { background: var(--color-ink); color: var(--color-fg); color-scheme: dark; -webkit-text-size-adjust: 100% }
+  body { font-family: var(--font-sans); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased }
+  h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.15; font-weight: 600; text-wrap: balance }
+  button, [role='button'], summary { cursor: pointer }
+  button:disabled { cursor: not-allowed }
+  :focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 2px }
+  ::selection { background: rgb(47 123 255 / 0.4) }
+  .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em }
+}
+/* Motivo propio: la cola inclinada de la Q aparece en marcadores y barras de progreso. */
+@utility tick { clip-path: polygon(0 0, 55% 0, 100% 100%, 45% 100%) }
+@utility slant { clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 100%, 0 100%) }
+@utility scrollbar-slim { position: relative; scrollbar-width: thin; scrollbar-color: var(--color-edge) transparent }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important } }

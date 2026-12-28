@@ -1,0 +1,44 @@
+name: Copia de seguridad
+# Copia diaria cifrada de la base de datos, restaurada en una base vacía para comprobar que sirve.
+# Secretos: SUPABASE_DB_URL (conexión «Session pooler») y BACKUP_PASSPHRASE. Consulta docs/BACKUP_POLICY.md.
+on:
+  schedule: [{ cron: '17 3 * * *' }]
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  copia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: { DB: '${{ secrets.SUPABASE_DB_URL }}', PASS: '${{ secrets.BACKUP_PASSPHRASE }}', GH_TOKEN: '${{ github.token }}' }
+    services:
+      prueba:
+        image: postgres:17
+        env: { POSTGRES_PASSWORD: prueba }
+        ports: ['5433:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    steps:
+      - id: listo
+        run: |
+          if [ -z "$DB" ] || [ -z "$PASS" ]; then echo "::notice::Copias sin configurar"; exit 0; fi
+          # En un repositorio público, cualquiera con cuenta de GitHub puede descargar los artefactos.
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" != "true" ]; then echo "::error::El repositorio es público: no se guardan copias con datos personales aquí"; exit 1; fi
+          echo "ok=1" >> "$GITHUB_OUTPUT"
+      - if: steps.listo.outputs.ok
+        name: Copiar
+        run: docker run --rm --network host -e DB -v "$PWD:/copia" postgres:17 pg_dump "$DB" --format=custom --no-owner --no-privileges --schema=public --schema=auth --file=/copia/qd.dump
+      - if: steps.listo.outputs.ok
+        name: Restaurar en una base vacía y comparar
+        run: |
+          export PGPASSWORD=prueba; T="postgresql://postgres@localhost:5433/postgres"
+          psql "$T" -v ON_ERROR_STOP=1 -c "create role anon; create role authenticated; create role service_role; create role supabase_auth_admin; create schema if not exists extensions;"
+          docker run --rm --network host -e PGPASSWORD -v "$PWD:/copia" postgres:17 pg_restore --no-owner --no-privileges --dbname="$T" /copia/qd.dump || echo "::warning::Avisos al restaurar; se comprueban los datos"
+          for t in auth.users public.profiles public.user_stats public.exercise_attempts public.xp_transactions; do
+            a=$(docker run --rm --network host -e DB postgres:17 psql "$DB" -Atc "select count(*) from $t"); b=$(psql "$T" -Atc "select count(*) from $t")
+            echo "$t: origen $a, copia $b"; [ "$b" -le "$a" ] && [ "$b" -ge "$((a * 95 / 100))" ] || { echo "::error::La copia de $t no coincide"; exit 1; }
+          done
+      - if: steps.listo.outputs.ok
+        name: Cifrar
+        run: gpg --batch --symmetric --cipher-algo AES256 --passphrase-fd 0 --output "qd-$(date -u +%F).dump.gpg" qd.dump <<< "$PASS" && rm qd.dump
+      - if: steps.listo.outputs.ok
+        uses: actions/upload-artifact@v5
+        with: { name: 'copia-${{ github.run_id }}', path: '*.dump.gpg', retention-days: 30, if-no-files-found: error }

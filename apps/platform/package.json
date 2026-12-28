@@ -1,0 +1,5 @@
+{
+  "name": "@qd/platform", "version": "1.0.0", "private": true, "type": "module",
+  "scripts": { "dev": "vite --port 5173", "build": "vite build && node server/build-output.mjs", "preview": "vite preview --port 4173", "e2e:serve": "node e2e/serve.mjs" },
+  "dependencies": { "@qd/shared": "*", "@qd/engines": "*", "@qd/content": "*", "@qd/ui": "*" }
+}
