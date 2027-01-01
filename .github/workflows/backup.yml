@@ -40,5 +40,5 @@ jobs:
         name: Cifrar
         run: gpg --batch --symmetric --cipher-algo AES256 --passphrase-fd 0 --output "qd-$(date -u +%F).dump.gpg" qd.dump <<< "$PASS" && rm qd.dump
       - if: steps.listo.outputs.ok
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with: { name: 'copia-${{ github.run_id }}', path: '*.dump.gpg', retention-days: 30, if-no-files-found: error }
